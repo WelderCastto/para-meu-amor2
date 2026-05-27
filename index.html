@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para você meu amor</title>
+
+    <style>
+        body {
+            background-color: rgb(255, 0, 43);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .painel {
+            margin: 0 auto;
+            background-color: rgb(255, 255, 255);
+            width: min(500px, 90vw);
+            min-height: 500px;
+            border-radius: 20px;
+            text-align: center;
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        .imagem-amor {
+            width: 220px;
+            max-width: 70%;
+            height: auto;
+            border-radius: 16px;
+            display: block;
+            margin: 10px auto 20px;
+        }
+
+        .botoes {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            position: relative;
+        }
+
+        .botoes button,
+        .botoes a button {
+            height: 40px;
+            min-width: 70px;
+            background-color: rgb(255, 0, 34);
+            border: white solid 2px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 12px;
+        }
+
+        #nao {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="painel">
+        <h1>Para você meu amor</h1>
+
+        <img class="imagem-amor" src="https://scontent.fudi7-1.fna.fbcdn.net/v/t1.15752-9/709078396_1010671774867967_2822343662945768238_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=fc17b8&_nc_ohc=H_aGW4r16eMQ7kNvwFCfHEL&_nc_oc=Ado-sRwvwam57UZPUBgu5mX4vbVWg3pU0uG2dtu0ILlDWqmDYjupPli60CV1C1a5GYU&_nc_zt=23&_nc_ht=scontent.fudi7-1.fna&_nc_ss=7b6a8&oh=03_Q7cD5QFv21K-JWUvjDz1qI0G2vbNtroBj4GbLlzJeuEAmLBwmg&oe=6A3ED115" alt="Imagem amorosa">
+
+        <h2>Quer vim dormir aqui em casa sabádo?</h2>
+
+        <div class="botoes">
+            <a href="https://www.youtube.com/watch?v=GC5Ecs5iIrc&t=16s">
+                <button id="sim">Sim!</button>
+            </a>
+            <button onmouseover="Fuja()" id="nao">Nao!</button>
+        </div>
+    </div>
+
+    <script>
+        function Fuja(){
+            var botaoNao = document.getElementById("nao");
+
+            var larguraJanela = window.innerWidth;
+            var alturaJanela = window.innerHeight;
+
+            var maxX = larguraJanela - botaoNao.offsetWidth;
+            var maxY = alturaJanela - botaoNao.offsetHeight;
+
+            var aleatorioX = Math.floor(Math.random() * maxX);
+            var aleatorioY = Math.floor(Math.random() * maxY);
+
+            botaoNao.style.left = aleatorioX + "px";
+            botaoNao.style.top = aleatorioY + "px";
+        }
+    </script>
+</body>
+</html>
